@@ -25,12 +25,29 @@ public class MotorJuego {
     public void actualizar() {
         if (estadoActual == EstadoJuego.JUGANDO) {
             System.out.println("\n--- [CICLO DEL JUEGO] ---");
-            for (int i = 0; i < entidades.size(); i++) {
-                entidades.get(i).actualizar();
+            
+            // 1. Buscar la posición del jugador primero
+            int jugadorX = 0;
+            int jugadorY = 0;
+            for (EntidadVideojuego e : entidades) {
+                if (e instanceof NaveEspacial && ((NaveEspacial) e).isEsJugador()) {
+                    jugadorX = e.getX();
+                    jugadorY = e.getY();
+                }
             }
+
+            // 2. Hacer pensar a las IA y luego actualizar posiciones
+            for (EntidadVideojuego e : entidades) {
+                if (e instanceof NaveEspacial && !((NaveEspacial) e).isEsJugador()) {
+                    ((NaveEspacial) e).pensarComportamiento(jugadorX, jugadorY);
+                }
+                e.actualizar();
+            }
+
+            // 3. Evaluar colisiones físicas
             verificarColisiones();
         } else {
-            System.out.println("[MOTOR] El juego no está activo actualizando entidades (Estado: " + estadoActual + ")");
+            System.out.println("[MOTOR] Juego pausado o inactivo.");
         }
     }
 
@@ -52,6 +69,8 @@ public class MotorJuego {
             }
         }
     }
+
+    
 
     public EstadoJuego getEstadoActual() { return estadoActual; }
 }
