@@ -69,9 +69,8 @@ classDiagram
 
 ```
 
-    2. Diagrama de Casos de Uso
 ```mermaid
-usecaseDiagram
+    usecaseDiagram
     actor Jugador
     rectangle MotorJuego {
         Jugador --> (Iniciar Partida)
@@ -80,7 +79,7 @@ usecaseDiagram
         (Mover Nave) ..> (Detectar Colisión) : <<include>>
         (Actualizar Juego) ..> (Calcular IA Enemigo) : <<include>>
     }
-``` 
+```
 
 📝 Especificación de Casos de Uso
 1. Caso de Uso: Iniciar Partida (CU-01)
