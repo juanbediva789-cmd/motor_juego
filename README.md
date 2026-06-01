@@ -69,26 +69,8 @@ classDiagram
 
 ```
 
-@startuml
+<img width="769" height="340" alt="image" src="https://github.com/user-attachments/assets/6ccbd336-c516-4714-b922-4bb601c5c179" />
 
-actor Jugador
-
-rectangle MotorJuego {
-    usecase "Iniciar Partida" as UC1
-    usecase "Mover Nave" as UC2
-    usecase "Pausar Juego" as UC3
-    usecase "Detectar Colisión" as UC4
-    usecase "Calcular IA Enemigo" as UC5
-
-    UC2 .> UC4 : <<include>>
-    UC2 .> UC5 : <<include>>
-}
-
-Jugador --> UC1
-Jugador --> UC2
-Jugador --> UC3
-
-@enduml
 
 📝 Especificación de Casos de Uso
 1. Caso de Uso: Iniciar Partida (CU-01)
