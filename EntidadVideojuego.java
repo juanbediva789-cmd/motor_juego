@@ -22,4 +22,6 @@ public abstract class EntidadVideojuego {
     public String getNombre() { return nombre; }
     public int getVida() { return vida; }
     public void setVida(int vida) { this.vida = vida; }
+    public void setX(int x) { this.x = x; }
+    public void setY(int y) { this.y = y; }
 }

@@ -2,22 +2,26 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("=== SIMULADOR DE MOTOR DE VIDEOJUEGOS ===");
         MotorJuego motor = new MotorJuego();
+        GestorEntradas input = new GestorEntradas(motor);
 
-        // 1. Intentar actualizar en el menú (no debería dejar)
-        motor.actualizar();
-
-        // 2. Iniciar partida
-        motor.cambiarEstado(MotorJuego.EstadoJuego.JUGANDO);
-
-        // 3. Crear jugador y un enemigo que está muy cerca (Provocará colisión)
+        // Instanciamos los personajes (Jugador y un Enemigo)
         NaveEspacial jugador = new NaveEspacial("Nave Alpha", 10, 5, 2, 2, 100, true);
-        NaveEspacial enemigo = new NaveEspacial("Caza Skrull", 11, 5, 2, 2, 40, false);
-
+        NaveEspacial enemigo = new NaveEspacial("Caza Skrull", 12, 5, 2, 2, 40, false);
+        
         motor.agregarEntidad(jugador);
         motor.agregarEntidad(enemigo);
 
-        // 4. Ejecutar dos ciclos del reloj del juego
+        // Intentamos movernos sin iniciar (Debe ignorarlo)
+        input.procesarComando("W", jugador);
+
+        // Iniciamos la partida
+        input.procesarComando("INICIAR", jugador);
+
+        // Ciclo 1: Actualización automática del juego
         motor.actualizar();
+
+        // Ciclo 2: El jugador presiona "S" (ABAJO) para esquivar o moverse
+        input.procesarComando("S", jugador);
         motor.actualizar();
     }
 }
