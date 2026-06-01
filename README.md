@@ -69,17 +69,26 @@ classDiagram
 
 ```
 
-```mermaid
-    usecaseDiagram
-    actor Jugador
-    rectangle MotorJuego {
-        Jugador --> (Iniciar Partida)
-        Jugador --> (Mover Nave)
-        Jugador --> (Pausar Juego)
-        (Mover Nave) ..> (Detectar Colisión) : <<include>>
-        (Actualizar Juego) ..> (Calcular IA Enemigo) : <<include>>
-    }
-```
+@startuml
+
+actor Jugador
+
+rectangle MotorJuego {
+    usecase "Iniciar Partida" as UC1
+    usecase "Mover Nave" as UC2
+    usecase "Pausar Juego" as UC3
+    usecase "Detectar Colisión" as UC4
+    usecase "Calcular IA Enemigo" as UC5
+
+    UC2 .> UC4 : <<include>>
+    UC2 .> UC5 : <<include>>
+}
+
+Jugador --> UC1
+Jugador --> UC2
+Jugador --> UC3
+
+@enduml
 
 📝 Especificación de Casos de Uso
 1. Caso de Uso: Iniciar Partida (CU-01)
